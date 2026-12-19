@@ -1,1504 +1,806 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cyber Security Lab</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حلاوة</title>
+<meta name="claude:search" content="لعبة ألغاز مطابقة ٣ حلويات بالعربي: بدّل حلويات متجاورة لتكوين صفوف من ٣ أو أكتر، مع حلويات خاصة (مخططة، مغلّفة، كرة ألوان) و٦٠ مستوى بأهداف نقاط وتجميع وجيلي. شبيهة بألعاب match-3 الشهيرة. تصميم داكن مستقبلي بإضاءة نيون.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Changa:wght@500;700&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --bg: #070B19;
-  --panel: #10182c;
-  --panel2: #131e36;
-  --cyan: #00e5ff;
-  --purple: #925cff;
-  --green: #00ffa3;
-  --pink: #ff3cac;
-  --text: #e2e8f0;
-  --muted: #cbd5e1;
-  --border: #263653;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: 'Cairo', Tahoma, sans-serif;
-  background:
-    radial-gradient(ellipse at 15% 10%, #14265355, transparent 40%),
-    radial-gradient(ellipse at 90% 70%, #36145a33, transparent 40%),
-    var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-}
-
-header {
-  text-align: center;
-  padding: 45px 15px 35px;
-  background: linear-gradient(135deg,#0c1833,#171039);
-  border-bottom: 1px solid #00e5ff55;
-  position: relative;
-  overflow: hidden;
-}
-
-header::before {
-  content: "";
-  position: absolute;
-  width: 250px;
-  height: 250px;
-  background: #00e5ff12;
-  filter: blur(60px);
-  border-radius: 50%;
-  top: -120px;
-  left: 10%;
-}
-
-.logo {
-  font-size: 44px;
-  margin-bottom: 5px;
-  filter: drop-shadow(0 0 15px var(--cyan));
-}
-
-header h1 {
-  color: var(--cyan);
-  font-size: 36px;
-  margin: 0;
-  text-shadow: 0 0 18px #00e5ff88;
-  letter-spacing: 1px;
-}
-
-header p {
-  color: #a5b4fc;
-  margin: 8px 0;
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--green);
-  border: 1px solid #00ffa344;
-  background: #00ffa311;
-  padding: 5px 15px;
-  border-radius: 30px;
-  font-size: 12px;
-  margin-top: 15px;
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  background: var(--green);
-  border-radius: 50%;
-  box-shadow: 0 0 10px var(--green);
-}
-
-nav {
-  background: #0c1325dd;
-  backdrop-filter: blur(15px);
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 15px;
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-nav button {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid transparent;
-  padding: 9px 19px;
-}
-
-nav button:hover,
-nav button.active {
-  color: var(--cyan);
-  border-color: #00e5ff66;
-  background: #00e5ff12;
-  box-shadow: 0 0 15px #00e5ff22;
-}
-
-.container {
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 15px;
-}
-
-.page {
-  animation: fade .35s ease;
-}
-
-.hidden {
-  display: none !important;
-}
-
-@keyframes fade {
-  from {opacity:0;transform:translateY(10px)}
-  to {opacity:1;transform:translateY(0)}
-}
-
-.card {
-  background: linear-gradient(145deg,#121d34dd,#0e1729ee);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 25px;
-  margin-bottom: 22px;
-  box-shadow: 0 10px 30px #0004;
-  transition: .3s;
-}
-
-.card:hover {
-  border-color: #00e5ff66;
-  box-shadow: 0 0 25px #00e5ff15;
-}
-
-h2 {
-  color: var(--cyan);
-  font-size: 22px;
-  margin-top: 0;
-}
-
-h3 {
-  color: #c4b5fd;
-}
-
-p {
-  line-height: 1.9;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.hero {
-  text-align: center;
-  padding: 35px 20px;
-}
-
-.hero h2 {
-  font-size: 30px;
-}
-
-.hero p {
-  max-width: 700px;
-  margin: 15px auto;
-  color: var(--muted);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 18px;
-}
-
-.stat {
-  text-align: center;
-  background: #101a30;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 23px;
-}
-
-.stat .symbol {
-  font-size: 35px;
-  margin-bottom: 10px;
-}
-
-.stat h3 {
-  margin: 5px;
-}
-
-button {
-  border: 1px solid #00e5ff66;
-  border-radius: 9px;
-  padding: 11px 22px;
-  background: linear-gradient(120deg,#087da8,#6545ce);
-  color: white;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .3s;
-  margin: 4px;
-}
-
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 20px #00e5ff55;
-}
-
-button.secondary {
-  background: #192641;
-  color: var(--cyan);
-}
-
-input {
-  width: 100%;
-  padding: 13px;
-  background: #080f20;
-  border: 1px solid #354866;
-  color: white;
-  border-radius: 9px;
-  outline: none;
-  font-family: inherit;
-  margin: 10px 0;
-}
-
-input:focus {
-  border-color: var(--cyan);
-  box-shadow: 0 0 12px #00e5ff33;
-}
-
-.flow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin: 35px 0;
-  position: relative;
-}
-
-.node {
-  min-width: 125px;
-  padding: 20px 15px;
-  background: #101e37;
-  border: 1px solid var(--cyan);
-  border-radius: 15px;
-  text-align: center;
-  box-shadow: 0 0 17px #00e5ff22;
-  z-index: 2;
-  transition: all 0.4s ease;
-}
-
-.node .icon {
-  font-size: 32px;
-}
-
-.node.active-http {
-  border-color: var(--pink);
-  box-shadow: 0 0 25px #ff3cac66;
-  transform: scale(1.05);
-}
-
-.node.active-https {
-  border-color: var(--green);
-  box-shadow: 0 0 25px #00ffa366;
-  transform: scale(1.05);
-}
-
-.track {
-  flex: 1;
-  height: 4px;
-  background: #233554;
-  border-radius: 4px;
-  position: relative;
-  min-width: 50px;
-}
-
-.track::after {
-  content: "◀";
-  position: absolute;
-  left: -4px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--cyan);
-  font-size: 12px;
-}
-
-.packet {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  transform: translate(0, -50%);
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.packet.http-style {
-  background: #2b0f22;
-  border: 1px solid var(--pink);
-  color: #ff7ec3;
-  box-shadow: 0 0 14px #ff3cac88;
-}
-
-.packet.https-style {
-  background: #082920;
-  border: 1px solid var(--green);
-  color: var(--green);
-  box-shadow: 0 0 14px #00ffa388;
-}
-
-@keyframes movePacketRTL {
-  0% {
-    right: 0%;
-    opacity: 0;
-    transform: translate(0, -50%) scale(0.8);
-  }
-  15% {
-    opacity: 1;
-    transform: translate(0, -50%) scale(1);
-  }
-  85% {
-    opacity: 1;
-    transform: translate(100%, -50%) scale(1);
-  }
-  100% {
-    right: 100%;
-    opacity: 0;
-    transform: translate(100%, -50%) scale(0.8);
-  }
-}
-
-.animate-packet {
-  animation: movePacketRTL 1.2s ease-in-out forwards;
-}
-
-.sniffer-box {
-  background: #091124;
-  border: 1px solid #2d4063;
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin-top: 16px;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.sniffer-exposed {
-  border-color: var(--pink);
-  box-shadow: 0 0 18px #ff3cac26;
-}
-
-.sniffer-shielded {
-  border-color: var(--green);
-  box-shadow: 0 0 18px #00ffa322;
-}
-
-.sniffer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.badge {
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-weight: 700;
-}
-
-.badge-danger {
-  background: #ff3cac22;
-  color: #ff7ec3;
-  border: 1px solid #ff3cac66;
-}
-
-.badge-safe {
-  background: #00ffa322;
-  color: var(--green);
-  border: 1px solid #00ffa366;
-}
-
-.sniffer-output {
-  background: #060b17;
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-family: monospace;
-  direction: ltr;
-  text-align: left;
-  word-break: break-all;
-  color: var(--text);
-}
-
-.handshake-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 14px;
-}
-
-.step-box {
-  background: #0d172c;
-  border: 1px solid #293c5e;
-  border-radius: 12px;
-  padding: 16px;
-}
-
-.step-num {
-  display: inline-block;
-  background: #00e5ff1a;
-  color: var(--cyan);
-  border: 1px solid #00e5ff55;
-  border-radius: 8px;
-  padding: 2px 10px;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.step-box h3 {
-  margin: 4px 0 6px;
-  font-size: 16px;
-}
-
-.step-box p {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.meter-track {
-  width: 100%;
-  height: 10px;
-  background: #080f20;
-  border: 1px solid #2b3c5c;
-  border-radius: 999px;
-  overflow: hidden;
-  margin: 12px 0;
-}
-
-.meter-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  transition: width 0.35s ease, background-color 0.35s ease;
-}
-
-.checklist {
-  list-style: none;
-  padding: 0;
-  margin: 12px 0 0;
-}
-
-.checklist li {
-  margin: 6px 0;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.result {
-  background: #0c1830;
-  border: 1px solid #354866;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 18px;
-  line-height: 2;
-  overflow-wrap: anywhere;
-}
-
-.cipher-box {
-  background: #070e1d;
-  border: 1px dashed #00ffa366;
-  color: var(--green);
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-family: monospace;
-  direction: ltr;
-  text-align: left;
-  margin: 8px 0;
-  word-break: break-all;
-}
-
-.safe {
-  border-right: 4px solid var(--green);
-}
-
-.warning {
-  border-right: 4px solid #facc15;
-}
-
-.unsafe {
-  border-right: 4px solid var(--pink);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 20px 0;
-  overflow: hidden;
-}
-
-td, th {
-  border: 1px solid #293a59;
-  padding: 13px 9px;
-  text-align: center;
-}
-
-th {
-  background: #172a4b;
-  color: var(--cyan);
-}
-
-tr:nth-child(even) {
-  background: #111d34;
-}
-
-.question {
-  padding: 18px;
-  background: #101b31;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin: 15px 0;
-}
-
-.question label {
-  display: block;
-  margin: 12px 0;
-  cursor: pointer;
-}
-
-.question input {
-  width: auto;
-  accent-color: var(--cyan);
-}
-
-.review-list {
-  margin-top: 15px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
-
-.review-item {
-  padding: 10px 12px;
-  border-radius: 8px;
-  margin: 8px 0;
-  background: #101b31;
-}
-
-.review-correct {
-  border-right: 3px solid var(--green);
-}
-
-.review-wrong {
-  border-right: 3px solid var(--pink);
-}
-
-footer {
-  text-align: center;
-  padding: 28px;
-  background: #080e1d;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-}
-
-footer span {
-  color: var(--cyan);
-}
-
-@media(max-width:850px) {
-  .handshake-steps {grid-template-columns: 1fr;}
-}
-
-@media(max-width:650px) {
-  header h1 {font-size:25px}
-  .grid {grid-template-columns:1fr}
-  .card {padding:18px}
-  .flow {flex-direction: column; gap: 10px;}
-  .track {
-    width: 4px;
-    height: 55px;
-    min-width: 4px;
-  }
-  .track::after {
-    content: "▼";
-    left: 50%;
-    top: auto;
-    bottom: -6px;
-    transform: translateX(-50%);
-  }
-  @keyframes movePacketVertical {
-    0% { top: 0%; opacity: 0; }
-    15% { opacity: 1; }
-    85% { opacity: 1; }
-    100% { top: 85%; opacity: 0; }
-  }
-  .packet {
-    right: 50%;
-    top: 0;
-    transform: translate(50%, 0);
-  }
-  .animate-packet {
-    animation: movePacketVertical 1.2s ease-in-out forwards;
-  }
-  .node {min-width:130px;padding:14px}
-  table {font-size:11px}
-  td,th {padding:8px 4px}
-  nav {gap:3px}
-  nav button {padding:8px 10px;font-size:12px}
-}
+/* Layout: one centered column, 480px max. Menu (level map) and game share it. Single dark look by choice: the pieces are the only bright things on a deep plum ground. */
+:root{
+  --bg:#080c1c;
+  --panel:#111737;
+  --panel2:#141a3a;
+  --line:#26306a;
+  --ink:#eaf2ff;
+  --muted:#8fa0d0;
+  --gold:#ffd24a;
+  --rose:#e8507a;
+  --neon:#3de8ff;
+  --neon2:#b05cff;
+  --display:'Changa','Cairo',system-ui,sans-serif;
+  --body:'Cairo',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg);
+  background-image:linear-gradient(rgba(61,232,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(61,232,255,.04) 1px,transparent 1px);
+  background-size:32px 32px;
+  color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-block:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  min-height:100vh;
+}
+.wrap{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+h1,h2{font-family:var(--display);margin:0;font-weight:700;text-wrap:balance}
+.brand{text-align:center;padding-top:6px}
+.brand h1{font-size:3.4rem;line-height:1.2;background:linear-gradient(90deg,var(--neon),var(--neon2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(61,232,255,.35))}
+.brand p{margin:6px auto 0;color:var(--muted);max-width:34ch}
+.logo{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.logo canvas{width:38px;height:38px}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lv{
+  font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  min-height:62px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;
+}
+.lv .n{font-family:var(--display);font-size:1.35rem;line-height:1}
+.lv .st{font-size:.75rem;color:var(--gold);letter-spacing:1px;direction:ltr}
+.lv:disabled{opacity:.4;cursor:not-allowed}
+.lv:not(:disabled):hover{border-color:var(--neon);box-shadow:0 0 12px rgba(61,232,255,.35)}
+button:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+.specials{background:var(--panel);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.specials h2{font-size:1.2rem}
+.specials ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.specials li{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.specials li b{color:var(--ink);font-weight:600}
+.ico{width:44px;height:44px;flex:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lvlname{font-family:var(--display);font-size:1.4rem}
+.ghost{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--panel);border-radius:14px;padding:8px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.stat span{color:var(--muted);font-size:.9rem}
+.stat b{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.goals{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border-radius:12px;padding:6px 12px;display:flex;align-items:center;gap:8px;min-height:44px}
+.chip .ico{width:30px;height:30px}
+.chip b{font-family:var(--display);font-size:1.2rem;font-variant-numeric:tabular-nums}
+.chip.wide{flex:1 1 100%}
+.chip .lbl{color:var(--muted);font-size:.9rem}
+.bar{flex:1;height:10px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--neon2));border-radius:6px;transition:width .3s}
+.jelly-dot{width:18px;height:18px;border-radius:6px;background:rgba(255,140,190,.7);border:2px solid rgba(255,200,225,.9)}
+.boardwrap{position:relative;width:100%}
+#cv{display:block;touch-action:none;border-radius:16px;user-select:none;-webkit-user-select:none}
+.modal{
+  position:absolute;inset:0;border-radius:16px;background:rgba(8,12,28,.93);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;
+}
+.modal h2{font-size:2rem;color:var(--neon);text-shadow:0 0 16px rgba(61,232,255,.5)}
+.modal p{margin:0;color:var(--ink);max-width:30ch}
+.stars{font-size:2.4rem;color:var(--gold);direction:ltr;letter-spacing:4px;line-height:1}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.btn{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:0 20px;cursor:pointer}
+.btn.primary{background:var(--neon);border-color:var(--neon);color:#021018}
+@media (max-width:360px){.levels{grid-template-columns:repeat(4,1fr)}}
+.credit{margin-top:12px;padding:1px;background:linear-gradient(135deg,var(--neon),var(--neon2));clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.credit .in{background:linear-gradient(135deg,#0c1230,#150f38);clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px);padding:16px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.credit .cl{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;font-weight:600}
+.credit .cl::before,.credit .cl::after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--neon))}
+.credit .cl::after{transform:scaleX(-1)}
+.credit .cn{font-family:var(--display);font-size:1.45rem;line-height:1.4;background:linear-gradient(90deg,var(--neon),#ffffff,var(--neon2),var(--neon));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+@media (prefers-reduced-motion:reduce){.credit .cn{animation:none}}
+[hidden]{display:none!important}
+body{margin:0}
 </style>
-</head>
 
+</head>
 <body>
 
-<header>
-  <div class="logo">🛡️</div>
-  <h1>CYBER SECURITY LAB</h1>
-  <p>Explore • Analyze • Protect</p>
-  <div class="status">
-    <span class="dot"></span>
-    SYSTEM ONLINE
-  </div>
-</header>
+<div class="wrap" dir="rtl">
+  <section id="menu">
+    <header class="brand">
+      <h1>حلاوة</h1>
+      <p>بدّل حلوتين متجاورتين وكوّن ٣ زي بعض أو أكتر. خلّص الهدف قبل ما الحركات تخلص.</p>
+      <div class="logo" id="logo" aria-hidden="true"></div>
+    </header>
+    <div id="levels" class="levels"></div>
+    <div class="specials">
+      <h2>الحلويات الخاصة</h2>
+      <ul>
+        <li><canvas class="ico" width="88" height="88" data-t="1" data-s="1"></canvas><span><b>٤ في صف:</b> حلوى مخططة بتمسح صف أو عمود كامل.</span></li>
+        <li><canvas class="ico" width="88" height="88" data-t="3" data-s="3"></canvas><span><b>شكل L أو T:</b> حلوى مغلّفة بتفرقع اللي حواليها.</span></li>
+        <li><canvas class="ico" width="88" height="88" data-t="-1" data-s="4"></canvas><span><b>٥ في صف:</b> كرة ألوان، بدّلها مع أي حلوى تمسح اللون ده كله.</span></li>
+        <li><canvas class="ico" width="88" height="88" data-t="0" data-s="2"></canvas><span><b>بدّل خاصتين مع بعض:</b> تأثير أكبر بكتير.</span></li>
+      </ul>
+    </div>
+  </section>
 
-<nav>
-  <button id="nav-home" class="active" onclick="showPage('home',this)">الرئيسية</button>
-  <button id="nav-simulation" onclick="showPage('simulation',this)">محاكاة الاتصال</button>
-  <button id="nav-comparison" onclick="showPage('comparison',this)">المقارنة</button>
-  <button id="nav-tools" onclick="showPage('tools',this)">أدوات الأمان</button>
-  <button id="nav-quiz" onclick="showPage('quiz',this)">الاختبار</button>
-</nav>
-
-<div class="container">
-
-<section id="home" class="page">
-
-<div class="card hero">
-  <h2>مرحباً بك في المستقبل الرقمي</h2>
-  <p>
-    اكتشف كيف تنتقل البيانات عبر الإنترنت،
-    وتعرّف على الفرق بين HTTP وHTTPS،
-    وتعلّم كيف تحمي معلوماتك الرقمية.
-  </p>
-  <button onclick="showPage('simulation')">
-    ابدأ التجربة ←
-  </button>
+  <section id="game" hidden>
+    <div class="top">
+      <button id="back" class="ghost" type="button">› القائمة</button>
+      <div id="lvlname" class="lvlname"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>الحركات</span><b id="moves">0</b></div>
+      <div class="stat"><span>النقاط</span><b id="score">0</b></div>
+    </div>
+    <div id="goals" class="goals"></div>
+    <div class="boardwrap" id="boardwrap">
+      <canvas id="cv" role="img" aria-label="لوحة اللعبة"></canvas>
+      <div id="modal" class="modal" hidden></div>
+    </div>
+  </section>
+  <footer class="credit">
+    <div class="in">
+      <span class="cl">إعداد وتصميم</span>
+      <b class="cn">عبدالرحمن ياسر إبراهيم</b>
+    </div>
+  </footer>
 </div>
-
-<div class="grid">
-
-<div class="stat">
-  <div class="symbol">🌐</div>
-  <h3>HTTP</h3>
-  <p class="muted">Unencrypted Connection</p>
-  <p>اتصال بدون تشفير للبيانات أثناء النقل.</p>
-</div>
-
-<div class="stat">
-  <div class="symbol">🔐</div>
-  <h3>HTTPS</h3>
-  <p class="muted">Encrypted Connection</p>
-  <p>اتصال يستخدم TLS لحماية البيانات.</p>
-</div>
-
-</div>
-
-<div class="card">
-<h2>ماذا ستتعلم؟</h2>
-<p>◈ كيفية انتقال البيانات بين المستخدم والخادم.</p>
-<p>◈ الفرق بين الاتصال المشفر وغير المشفر.</p>
-<p>◈ دور شهادات SSL/TLS في حماية الاتصال.</p>
-<p>◈ اختبار معلوماتك في الأمن السيبراني.</p>
-</div>
-
-</section>
-
-<section id="simulation" class="page hidden">
-
-<div class="card">
-<h2>⚡ محاكاة انتقال البيانات</h2>
-<p class="muted">أدخل رسالة تجريبية واضغط Enter أو اختر بروتوكول الاتصال لمشاهدة مسار البيانات.</p>
-
-<input id="message" type="text"
-placeholder="اكتب رسالة تجريبية هنا...">
-
-<button onclick="simulate('http')">إرسال عبر HTTP</button>
-<button onclick="simulate('https')">إرسال عبر HTTPS</button>
-
-<div class="flow">
-  <div id="node-user" class="node">
-    <div class="icon">👤</div>
-    المستخدم
-  </div>
-
-  <div class="track">
-    <div id="packet-1" class="packet"></div>
-  </div>
-
-  <div id="node-network" class="node">
-    <div class="icon">🌐</div>
-    الشبكة
-  </div>
-
-  <div class="track">
-    <div id="packet-2" class="packet"></div>
-  </div>
-
-  <div id="node-server" class="node">
-    <div class="icon">🖥️</div>
-    الخادم
-  </div>
-</div>
-
-<div id="snifferBox" class="sniffer-box">
-  <div class="sniffer-header">
-    <b>👁️ مراقب الشبكة (Network Sniffer)</b>
-    <span id="snifferBadge" class="badge">في وضع الانتظار</span>
-  </div>
-  <p id="snifferDesc" class="muted" style="margin:0 0 8px 0;font-size:14px;">
-    أرسل رسالة لمشاهدة ما يلتقطه مراقب الشبكة أثناء مرور البيانات عبر الشبكة.
-  </p>
-  <div id="snifferOutput" class="sniffer-output">[ Waiting for traffic... ]</div>
-</div>
-
-<div id="simulationResult" class="result">
-بانتظار اختيار البروتوكول...
-</div>
-
-<p class="muted" style="font-size:12px">
-محاكاة تعليمية فقط، لا تنفذ اتصالاً حقيقياً أو تشفير TLS.
-</p>
-</div>
-
-<div class="card">
-<h2>🤝 كيف تبدأ جلسة HTTPS؟ (TLS Handshake)</h2>
-<p class="muted">
-قبل إرسال البيانات الفعلية في HTTPS، يتم تفاهم سريع بين المتصفح والخادم لتأمين الاتصال:
-</p>
-
-<div class="handshake-steps">
-  <div class="step-box">
-    <span class="step-num">الخطوة 1</span>
-    <h3>التعارف وإرسال الشهادة</h3>
-    <p>يطلب المستخدم اتصالاً آمناً، ويرد الخادم بشهادته الرقمية لإثبات هويته ودعم التشفير.</p>
-  </div>
-
-  <div class="step-box">
-    <span class="step-num">الخطوة 2</span>
-    <h3>التحقق وتبادل المفاتيح</h3>
-    <p>يتحقق المتصفح من صحة الشهادة ويتفق الطرفان بأمان على مفتاح تشفير مشترك للجلسة.</p>
-  </div>
-
-  <div class="step-box">
-    <span class="step-num">الخطوة 3</span>
-    <h3>نقل البيانات المشفرة</h3>
-    <p>تبدأ الرسائل بالانتقال مشفرة عبر هذا المفتاح لحماية السرية ومنع التلاعب أثناء النقل.</p>
-  </div>
-</div>
-</div>
-
-</section>
-
-<section id="comparison" class="page hidden">
-
-<div class="card">
-<h2>📊 مقارنة البروتوكولات</h2>
-
-<table id="comparisonTable">
-<tr>
-<th>وجه المقارنة</th>
-<th>HTTP</th>
-<th>HTTPS</th>
-</tr>
-<tr>
-<td>التشفير</td>
-<td>غير مشفر</td>
-<td>مشفّر أثناء النقل</td>
-</tr>
-<tr>
-<td>الأمان</td>
-<td>أقل أماناً</td>
-<td>أعلى أماناً</td>
-</tr>
-<tr>
-<td>المنفذ الافتراضي</td>
-<td>80</td>
-<td>443</td>
-</tr>
-<tr>
-<td>الشهادة الرقمية</td>
-<td>لا يتطلب شهادة</td>
-<td>يتطلب شهادة موثوقة</td>
-</tr>
-<tr>
-<td>محتوى البيانات</td>
-<td>قابل للقراءة أثناء النقل</td>
-<td>محمي بالتشفير</td>
-</tr>
-<tr>
-<td>سلامة البيانات</td>
-<td>لا يوفر حماية TLS</td>
-<td>يوفر حماية من التعديل أثناء النقل</td>
-</tr>
-</table>
-
-<button onclick="copyTable()">نسخ الجدول</button>
-<p id="copyStatus" class="muted"></p>
-</div>
-
-<div class="card">
-<h2>👁️ ماذا يرى مراقب الشبكة؟</h2>
-<p>
-في HTTP يمكن قراءة محتوى البيانات غير المشفرة.
-أما HTTPS فيحمي محتوى الاتصال بالتشفير،
-مع إمكانية ظهور بعض البيانات الوصفية مثل عنوان IP.
-</p>
-</div>
-
-</section>
-
-<section id="tools" class="page hidden">
-
-<div class="grid">
-
-<div class="card">
-  <h2>🔗 فاحص أمان الروابط</h2>
-  <p class="muted">أدخل رابطاً لبيان نوع البروتوكول ومستوى أمان النقل (فحص مبدئي تعليمي).</p>
-
-  <input id="urlInput" type="text" dir="ltr" placeholder="https://example.com أو http://example.com">
-  <button onclick="checkUrl()">فحص الرابط</button>
-
-  <div id="urlResult" class="result">
-    أدخل رابطاً ثم اضغط على «فحص الرابط».
-  </div>
-</div>
-
-<div class="card">
-  <h2>🔑 مقياس قوة كلمة المرور</h2>
-  <p class="muted">جرّب كلمة مرور لقياس قوتها محلياً داخل المتصفح فقط (لا يتم إرسالها لأي خادم).</p>
-
-  <input id="passwordInput" type="password" dir="ltr" oninput="evaluatePassword()" placeholder="اكتب كلمة مرور تجريبية...">
-  <button type="button" class="secondary" onclick="togglePasswordVisibility()">إظهار / إخفاء</button>
-
-  <div class="meter-track">
-    <div id="passwordMeter" class="meter-fill"></div>
-  </div>
-  <div id="passwordLabel" class="muted" style="font-weight:700;">القوة: لم يتم الإدخال</div>
-
-  <ul class="checklist">
-    <li id="chk-len">• الطول 8 أحرف أو أكثر</li>
-    <li id="chk-case">• يحتوي على أحرف كبيرة وصغيرة (A-z)</li>
-    <li id="chk-num">• يحتوي على أرقام (0-9)</li>
-    <li id="chk-sym">• يحتوي على رموز خاصة (!@#...)</li>
-  </ul>
-</div>
-
-</div>
-
-</section>
-
-<section id="quiz" class="page hidden">
-
-<div class="card">
-<h2>🧠 اختبار الأمن السيبراني (30 سؤالاً — مستوى صعب)</h2>
-<p class="muted">اختبار شامل ومعمّق في بروتوكولات الويب، TLS، الشهادات الرقمية، وهجمات الشبكات.</p>
-
-<form id="quizForm">
-  <div id="quizQuestionsContainer"></div>
-
-  <button type="button" onclick="checkQuiz()">تصحيح الاختبار</button>
-  <button type="reset" class="secondary" onclick="resetQuiz()">إعادة المحاولة</button>
-</form>
-
-<div id="quizResult" class="result hidden"></div>
-</div>
-
-</section>
-
-</div>
-
-<footer>
-  <span>CYBER SECURITY LAB</span>
-  <br>
-  Educational Project | 2026
-</footer>
 
 <script>
+(()=>{
+'use strict';
+const N=8;
+const COLORS=['#f4b82e','#e8507a','#5cbf6e','#4c9be8','#9b6be6','#f2783c'];
+const DARK=['#b9840a','#a8294f','#3a8a49','#2569b8','#6a40b3','#bd4d14'];
+const PANEL='#111737';
+const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const T=ms=>reduce?ms*0.4:ms;
+const $=s=>document.querySelector(s);
+const rnd=n=>Math.floor(Math.random()*n);
+const ease=t=>1-Math.pow(1-t,3);
+const back=t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
 
-let simTimers = [];
-let lastProtocol = 'https';
-
-const questionsData = [
-  {
-    name: 'q1',
-    title: '1. ما المنفذ الافتراضي الذي تعتمد عليه حركة مرور HTTPS القياسية؟',
-    options: { a: '80', b: '443', c: '8080' },
-    correct: 'b',
-    correctLabel: '443'
-  },
-  {
-    name: 'q2',
-    title: '2. أي خاصية أمنية في HTTPS تمنع مهاجماً على الشبكة من تعديل محتوى الرسالة دون اكتشاف ذلك؟',
-    options: { a: 'سلامة البيانات (Data Integrity)', b: 'الضغط الديناميكي (Compression)', c: 'التخزين المؤقت (Caching)' },
-    correct: 'a',
-    correctLabel: 'سلامة البيانات (Data Integrity)'
-  },
-  {
-    name: 'q3',
-    title: '3. لماذا يُعد إرسال كلمات المرور عبر HTTP خطيراً حتى داخل شبكة محلية؟',
-    options: { a: 'لأن المتصفح يرفض إرسال أي بيانات عبر HTTP', b: 'لأن البيانات تُرسل كنص واضح ويمكن التقاطها بسهولة عبر مراقبة الشبكة', c: 'لأن HTTP يغيّر ترتيب أحرف كلمة المرور عشوائياً' },
-    correct: 'b',
-    correctLabel: 'لأن البيانات تُرسل كنص واضح ويمكن التقاطها بسهولة عبر مراقبة الشبكة'
-  },
-  {
-    name: 'q4',
-    title: '4. ما الهدف الأساسي من مرحلة TLS Handshake قبل تبادل بيانات التطبيق المشفرة؟',
-    options: { a: 'تحديد هوية الخادم، التحقق من خوارزميات التشفير، وتأسيس مفاتيح الجلسة', b: 'استبدال بروتوكول TCP ببروتوكول UDP بالكامل', c: 'حذف ملفات تعريف الارتباط من جهاز المستخدم' },
-    correct: 'a',
-    correctLabel: 'تحديد هوية الخادم، التحقق من خوارزميات التشفير، وتأسيس مفاتيح الجلسة'
-  },
-  {
-    name: 'q5',
-    title: '5. من الجهة التي تصدر وتوقّع الشهادات الرقمية الموثوقة للتحقق من هوية المواقع؟',
-    options: { a: 'مزود خدمة الإنترنت (ISP) فقط', b: 'مرجع مصدّق موثوق (Certificate Authority - CA)', c: 'خادم DNS المحلي فقط' },
-    correct: 'b',
-    correctLabel: 'مرجع مصدّق موثوق (Certificate Authority - CA)'
-  },
-  {
-    name: 'q6',
-    title: '6. حتى عند استخدام HTTPS، أي معلومة قد يظل مراقب الشبكة قادراً على ملاحظتها؟',
-    options: { a: 'محتوى جسم الطلب POST المشفر', b: 'بيانات وصفية مثل عنوان IP الوجهة وتوقيت الاتصال', c: 'مفاتيح التشفير المتناظرة للجلسة' },
-    correct: 'b',
-    correctLabel: 'بيانات وصفية مثل عنوان IP الوجهة وتوقيت الاتصال'
-  },
-  {
-    name: 'q7',
-    title: '7. ما المقصود بهجوم التنصت (Eavesdropping) على قناة اتصال غير مشفرة؟',
-    options: { a: 'إغراق الخادم بطلبات وهمية لإيقافه', b: 'اعتراض ومراقبة البيانات المارة عبر الشبكة لقراءتها', c: 'تغيير إعدادات الجدار الناري في جهاز المستخدم' },
-    correct: 'b',
-    correctLabel: 'اعتراض ومراقبة البيانات المارة عبر الشبكة لقراءتها'
-  },
-  {
-    name: 'q8',
-    title: '8. ما المقصود بهجوم رجل في المنتصف (Man-in-the-Middle / MITM)؟',
-    options: { a: 'توضع مهاجم بين الطرفين لاعتراض أو تعديل أو تمرير الاتصال بينهما', b: 'حذف نسخة احتياطية من قاعدة البيانات', c: 'تشفير ملفات المستخدم وطلب فدية' },
-    correct: 'a',
-    correctLabel: 'توضع مهاجم بين الطرفين لاعتراض أو تعديل أو تمرير الاتصال بينهما'
-  },
-  {
-    name: 'q9',
-    title: '9. كيف تسهم آلية HSTS في تقليل مخاطر هجمات خفض البروتوكول (SSL/HTTP Downgrade)؟',
-    options: { a: 'تُجبر المتصفح على استخدام HTTPS حصرياً مع النطاق وتمنع التراجع إلى HTTP', b: 'تُعطّل فحص الشهادات الرقمية منتهية الصلاحية', c: 'تُحوّل جميع الروابط إلى المنفذ 80 تلقائياً' },
-    correct: 'a',
-    correctLabel: 'تُجبر المتصفح على استخدام HTTPS حصرياً مع النطاق وتمنع التراجع إلى HTTP'
-  },
-  {
-    name: 'q10',
-    title: '10. لماذا لا يعني وجود بادئة https:// وحده أن الموقع آمناً من الاحتيال بنسبة 100%؟',
-    options: { a: 'لأن المهاجمين أيضاً يمكنهم الحصول على شهادة HTTPS لنطاق مخادع في هجمات التصيّد', b: 'لأن HTTPS لا يشفر البيانات المرسلة من الهواتف الذكية', c: 'لأن شهادات HTTPS تعمل فقط على الخوادم الداخلية' },
-    correct: 'a',
-    correctLabel: 'لأن المهاجمين أيضاً يمكنهم الحصول على شهادة HTTPS لنطاق مخادع في هجمات التصيّد'
-  },
-  {
-    name: 'q11',
-    title: '11. في التشفير المتماثل مقابل غير المتماثل، لماذا يُستخدم التشفير المتماثل غالباً لتشفير بيانات الجلسة الفعلية؟',
-    options: { a: 'لأنه أسرع بكثير في معالجة كميات البيانات الكبيرة مقارنة بالتشفير غير المتماثل', b: 'لأنه لا يحتاج إلى أي مفاتيح تشفير على الإطلاق', c: 'لأنه يعمل فقط على بروتوكول HTTP' },
-    correct: 'a',
-    correctLabel: 'لأنه أسرع بكثير في معالجة كميات البيانات الكبيرة مقارنة بالتشفير غير المتماثل'
-  },
-  {
-    name: 'q12',
-    title: '12. ما الفائدة الأساسية لخاصية Perfect Forward Secrecy (PFS) في اتصالات TLS الحديثة؟',
-    options: { a: 'ضمان عدم إمكانية فك تشفير الجلسات السابقة حتى لو تم كشف مفتاح الخادم الخاص لاحقاً', b: 'إلغاء الحاجة إلى التحقق من اسم النطاق في الشهادة', c: 'تسريع استعلامات DNS عن طريق تخزينها في المتصفح للأبد' },
-    correct: 'a',
-    correctLabel: 'ضمان عدم إمكانية فك تشفير الجلسات السابقة حتى لو تم كشف مفتاح الخادم الخاص لاحقاً'
-  },
-  {
-    name: 'q13',
-    title: '13. أي حالة من حالات الشهادة الرقمية يجب أن يرفضها المتصفح أو ينبّه المستخدم إليها؟',
-    options: { a: 'شهادة صادرة من مرجع موثوق وتطابق اسم النطاق ولم تنتهِ صلاحيتها', b: 'شهادة منتهية الصلاحية أو غير مطابقة لاسم النطاق المطلوب', c: 'شهادة تدعم بروتوكول TLS 1.3' },
-    correct: 'b',
-    correctLabel: 'شهادة منتهية الصلاحية أو غير مطابقة لاسم النطاق المطلوب'
-  },
-  {
-    name: 'q14',
-    title: '14. ما الفرق الجوهري بين HTTP وHTTPS من حيث طبقة البروتوكول؟',
-    options: { a: 'HTTPS هو بروتوكول HTTP مغلف بطبقة أمان TLS/SSL', b: 'HTTPS يستبدل طبقة الشبكة IP ببروتوكول Bluetooth', c: 'HTTP يعمل فوق TLS بينما HTTPS يعمل بدون TCP' },
-    correct: 'a',
-    correctLabel: 'HTTPS هو بروتوكول HTTP مغلف بطبقة أمان TLS/SSL'
-  },
-  {
-    name: 'q15',
-    title: '15. ما الخطر المحتمل عند استخدام شبكة Wi-Fi عامة غير محمية أثناء زيارة موقع HTTP؟',
-    options: { a: 'إمكانية قيام مهاجم على نفس الشبكة بالتنصت على البيانات أو حقن محتوى غير مصرح به', b: 'تعطل بطاقة الشبكة في جهاز المستخدم بشكل دائم', c: 'تشفير البيانات بمفتاح عشوائي لا يعرفه الخادم' },
-    correct: 'a',
-    correctLabel: 'إمكانية قيام مهاجم على نفس الشبكة بالتنصت على البيانات أو حقن محتوى غير مصرح به'
-  },
-  {
-    name: 'q16',
-    title: '16. ما دور التوقيع الرقمي (Digital Signature) داخل الشهادة الرقمية؟',
-    options: { a: 'إثبات أن جهة الإصدار الموثوقة وقّعت الشهادة وأن محتواها لم يُعدّل', b: 'ضغط حجم شهادة SSL إلى أقل من 1 كيلوبايت', c: 'تحديد سرعة الإنترنت لدى العميل' },
-    correct: 'a',
-    correctLabel: 'إثبات أن جهة الإصدار الموثوقة وقّعت الشهادة وأن محتواها لم يُعدّل'
-  },
-  {
-    name: 'q17',
-    title: '17. لماذا تُعد إصدارات SSL القديمة (مثل SSLv3) غير آمنة وتُستبدل بـ TLS الحديث؟',
-    options: { a: 'لوجود ثغرات تشفيرية معروفة فيها مثل POODLE وضعف بعض خوارزمياتها', b: 'لأنها لا تدعم تشفير النصوص العربية', c: 'لأنها تستهلك طاقة بطارية أقل من اللازم' },
-    correct: 'a',
-    correctLabel: 'لوجود ثغرات تشفيرية معروفة فيها مثل POODLE وضعف بعض خوارزمياتها'
-  },
-  {
-    name: 'q18',
-    title: '18. أي مما يلي يُعد مثالاً على هجوم تصيّد (Phishing) يستغل ثقة المستخدم بـ HTTPS؟',
-    options: { a: 'موقع مزيف يستخدم https://paypa1-security-login.com لسرقة بيانات الدخول', b: 'تفعيل تحديثات الأمان التلقائية للمتصفح', c: 'استخدام مدير كلمات مرور لتوليد كلمة مرور عشوائية' },
-    correct: 'a',
-    correctLabel: 'موقع مزيف يستخدم https://paypa1-security-login.com لسرقة بيانات الدخول'
-  },
-  {
-    name: 'q19',
-    title: '19. ما المقصود بمصادقة الخادم (Server Authentication) في HTTPS؟',
-    options: { a: 'تأكيد المتصفح أن الخادم الذي يتحدث معه يمتلك المفتاح الخاص المرتبط بالشهادة الموثوقة للنطاق', b: 'تأكيد الخادم أن المستخدم يمتلك شهادة SSL صادرة من CA', c: 'مشاركة المفتاح الخاص للخادم مع جميع أجهزة الشبكة' },
-    correct: 'a',
-    correctLabel: 'تأكيد المتصفح أن الخادم الذي يتحدث معه يمتلك المفتاح الخاص المرتبط بالشهادة الموثوقة للنطاق'
-  },
-  {
-    name: 'q20',
-    title: '20. لماذا يُنصح بعدم إعادة استخدام كلمة المرور نفسها عبر حسابات متعددة؟',
-    options: { a: 'لأن تسريب كلمة المرور من خدمة واحدة يعرّض بقية الحسابات للاختراق', b: 'لأن كلمات المرور المتكررة تبطئ اتصال TLS', c: 'لأن المتصفح يحذف الحسابات ذات كلمات المرور المتشابهة' },
-    correct: 'a',
-    correctLabel: 'لأن تسريب كلمة المرور من خدمة واحدة يعرّض بقية الحسابات للاختراق'
-  },
-  {
-    name: 'q21',
-    title: '21. في سياق قوة كلمات المرور، أي عامل يزيد من صعوبة هجمات التخمين والقاموس بشكل كبير؟',
-    options: { a: 'زيادة الطول مع التنوع العشوائي وتجنب الكلمات الشائعة', b: 'استخدام اسم المستخدم متبوعاً بسنة الميلاد فقط', c: 'استخدام كلمة مكونة من 5 أحرف صغيرة متتالية' },
-    correct: 'a',
-    correctLabel: 'زيادة الطول مع التنوع العشوائي وتجنب الكلمات الشائعة'
-  },
-  {
-    name: 'q22',
-    title: '22. ما المقصود بـ Mixed Content (المحتوى المختلط) في صفحة ويب تعمل عبر HTTPS؟',
-    options: { a: 'تحميل موارد غير مشفرة عبر http:// داخل صفحة أصلها مشفر بـ https://', b: 'استخدام خطين مختلفين في الصفحة نفسها', c: 'إرسال طلبين متزامنين عبر المنفذ 443' },
-    correct: 'a',
-    correctLabel: 'تحميل موارد غير مشفرة عبر http:// داخل صفحة أصلها مشفر بـ https://'
-  },
-  {
-    name: 'q23',
-    title: '23. ما وظيفة بروتوكول SNI (Server Name Indication) أثناء اتصال TLS؟',
-    options: { a: 'السماح للعميل بالإشارة إلى اسم النطاق المطلوب في بداية المصافحة عندما يستضيف خادم واحد عدة مواقع HTTPS', b: 'تشفير عنوان IP الخاص بالخادم داخل طبقة الارتباط', c: 'إلغاء صلاحية الشهادات الرقمية تلقائياً بعد ساعة' },
-    correct: 'a',
-    correctLabel: 'السماح للعميل بالإشارة إلى اسم النطاق المطلوب في بداية المصافحة عندما يستضيف خادم واحد عدة مواقع HTTPS'
-  },
-  {
-    name: 'q24',
-    title: '24. ماذا يحدث عادةً إذا حاول مهاجم تعديل بايت واحد من رسالة مشفرة في جلسة TLS حديثة؟',
-    options: { a: 'يفشل التحقق من سلامة البيانات/المصادقة ويتم رفض الرسالة أو قطع الجلسة', b: 'يقبل الخادم التعديل ويستبدل الحرف بمسافة تلقائياً', c: 'يتحول الاتصال تلقائياً إلى HTTP غير مشفر' },
-    correct: 'a',
-    correctLabel: 'يفشل التحقق من سلامة البيانات/المصادقة ويتم رفض الرسالة أو قطع الجلسة'
-  },
-  {
-    name: 'q25',
-    title: '25. ما الغرض من فحص صلاحية الشهادة (Certificate Revocation / OCSP)؟',
-    options: { a: 'التحقق مما إذا كانت الشهادة قد أُلغيت قبل موعد انتهائها بسبب تسريب المفتاح أو خطأ إصدار', b: 'زيادة طول مفتاح التشفير دون إعادة إصدار الشهادة', c: 'تحويل الشهادة إلى شهادة ذاتية التوقيع (Self-Signed)' },
-    correct: 'a',
-    correctLabel: 'التحقق مما إذا كانت الشهادة قد أُلغيت قبل موعد انتهائها بسبب تسريب المفتاح أو خطأ إصدار'
-  },
-  {
-    name: 'q26',
-    title: '26. لماذا تُعد الشهادات ذاتية التوقيع (Self-Signed Certificates) غير مناسبة للمواقع العامة الموجهة للمستخدمين؟',
-    options: { a: 'لأنها لا تستند إلى مرجع مصدّق موثوق مسبقاً في المتصفح وتُظهر تحذيراً أمنياً للمستخدمين', b: 'لأنها لا تدعم أي نوع من التشفير على الإطلاق', c: 'لأنها تعمل فقط على المنفذ 80' },
-    correct: 'a',
-    correctLabel: 'لأنها لا تستند إلى مرجع مصدّق موثوق مسبقاً في المتصفح وتُظهر تحذيراً أمنياً للمستخدمين'
-  },
-  {
-    name: 'q27',
-    title: '27. أي عبارة تصف بدقة ما يحميه HTTPS وما لا يحميه؟',
-    options: { a: 'يحمي سرية وسلامة البيانات أثناء النقل، لكنه لا يضمن أن الوجهة نفسها غير ضارة أو خالية من الثغرات', b: 'يحمي قاعدة البيانات داخل الخادم من الاختراق ويكشف المواقع الاحتيالية تلقائياً', c: 'يمنع جميع أنواع البرمجيات الخبيثة بعد تنزيلها وتشغيلها' },
-    correct: 'a',
-    correctLabel: 'يحمي سرية وسلامة البيانات أثناء النقل، لكنه لا يضمن أن الوجهة نفسها غير ضارة أو خالية من الثغرات'
-  },
-  {
-    name: 'q28',
-    title: '28. ما خطورة إعادة توجيه المستخدم من صفحة login عبر HTTP إلى HTTPS بعد كتابة البيانات؟',
-    options: { a: 'البيانات أُرسلت بالفعل عبر HTTP غير المشفر قبل التوجيه، مما يعرّضها للاعتراض', b: 'إعادة التوجيه تمنع الخادم من استقبال البيانات المشفرة', c: 'التوجيه يغيّر المنفذ من 443 إلى 80' },
-    correct: 'a',
-    correctLabel: 'البيانات أُرسلت بالفعل عبر HTTP غير المشفر قبل التوجيه، مما يعرّضها للاعتراض'
-  },
-  {
-    name: 'q29',
-    title: '29. ما الفائدة العملية لتفعيل المصادقة الثنائية (2FA / MFA) بجانب كلمة مرور قوية؟',
-    options: { a: 'توفير طبقة تحقق إضافية تقلل من خطر اختراق الحساب حتى لو تسرّبت كلمة المرور', b: 'إلغاء الحاجة إلى تشفير الاتصال عبر TLS', c: 'تسريع استجابة الخادم عن طريق تقليل خطوات المصادقة' },
-    correct: 'a',
-    correctLabel: 'توفير طبقة تحقق إضافية تقلل من خطر اختراق الحساب حتى لو تسرّبت كلمة المرور'
-  },
-  {
-    name: 'q30',
-    title: '30. ما الممارسة الأفضل عند التعامل مع رابط مشبوه وصلك في رسالة مجهولة؟',
-    options: { a: 'التحقق من النطاق بعناية وعدم إدخال بيانات حساسة، أو فتحه في بيئة آمنة إن لزم التحليل', b: 'إدخال بيانات الحساب للتحقق مما إذا كان الرابط يعمل', c: 'تجاهل اسم النطاق والاعتماد فقط على وجود رمز القفل في المتصفح' },
-    correct: 'a',
-    correctLabel: 'التحقق من النطاق بعناية وعدم إدخال بيانات حساسة، أو فتحه في بيئة آمنة إن لزم التحليل'
+/* 60 levels: every third one is score, collect, jelly. Difficulty rises with the index. */
+const JELLY_KINDS=['band','frame','cross','checker','double','rows','diamond','frame2'];
+const HEAVY={checker:4,double:4,rows:4,diamond:5,frame2:6,cross:1};
+function buildLevels(){
+  const out=[];
+  for(let i=0;i<60;i++){
+    const types=(i<8||i%7===6)?5:6;
+    const kind=i%3;
+    if(kind===0){
+      const moves=20+Math.min(14,Math.floor(i/4));
+      out.push({moves:moves,types:types,goal:{score:Math.round((60+i*4)*moves/100)*100}});
+    }else if(kind===1){
+      const nc=i<30?2:3;
+      const cnt=nc===2?16+Math.floor(i/5):14+Math.floor(i/10);
+      const col=[];
+      for(let k=0;k<nc;k++)col.push([(i%types+k)%types,cnt]);
+      out.push({moves:22+Math.floor(i/5),types:types,goal:{collect:col}});
+    }else{
+      const jk=JELLY_KINDS[Math.floor(i/3)%JELLY_KINDS.length];
+      const moves=Math.min(42,24+Math.floor(i/5)+(HEAVY[jk]||0));
+      out.push({moves:moves,types:types,goal:{jelly:1},jelly:jk});
+    }
   }
-];
-
-function renderQuizQuestions(){
-  const container = document.getElementById('quizQuestionsContainer');
-  if(!container) return;
-
-  container.innerHTML = questionsData.map(q => {
-    const optsHtml = Object.entries(q.options).map(([val, text]) =>
-      `<label><input type="radio" name="${q.name}" value="${val}"> ${text}</label>`
-    ).join('');
-
-    return `
-      <div class="question">
-        <b>${q.title}</b>
-        ${optsHtml}
-      </div>
-    `;
-  }).join('');
+  return out;
 }
+const LEVELS=buildLevels();
 
-renderQuizQuestions();
-
-function showPage(page, button){
-  document.querySelectorAll('.page').forEach(p=>{
-    p.classList.add('hidden');
-  });
-
-  const targetPage = document.getElementById(page);
-  if(targetPage) targetPage.classList.remove('hidden');
-
-  document.querySelectorAll('nav button').forEach(b=>{
-    b.classList.remove('active');
-  });
-
-  const activeBtn = button || document.getElementById(`nav-${page}`);
-  if(activeBtn) activeBtn.classList.add('active');
-
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function toPseudoCipher(text){
-  const bytes = new TextEncoder().encode(text);
-  return Array.from(bytes, (b, i) => {
-    const shifted = ((b + (i * 7) + 19) % 256).toString(16).padStart(2, '0').toUpperCase();
-    return shifted;
-  }).join(':');
-}
-
-function resetSniffer(){
-  const box = document.getElementById('snifferBox');
-  const badge = document.getElementById('snifferBadge');
-  const desc = document.getElementById('snifferDesc');
-  const output = document.getElementById('snifferOutput');
-
-  box.className = 'sniffer-box';
-  badge.className = 'badge';
-  badge.textContent = 'في وضع الانتظار';
-  desc.textContent = 'أرسل رسالة لمشاهدة ما يلتقطه مراقب الشبكة أثناء مرور البيانات عبر الشبكة.';
-  output.style.color = '#94a3b8';
-  output.textContent = '[ Waiting for traffic... ]';
-}
-
-function updateSniffer(type, msg, cipherText){
-  const box = document.getElementById('snifferBox');
-  const badge = document.getElementById('snifferBadge');
-  const desc = document.getElementById('snifferDesc');
-  const output = document.getElementById('snifferOutput');
-
-  if(type === 'http'){
-    box.className = 'sniffer-box sniffer-exposed';
-    badge.className = 'badge badge-danger';
-    badge.textContent = 'المحتوى مكشوف';
-    desc.textContent = 'تمكن مراقب الشبكة من قراءة الرسالة بوضوح لأنها أُرسلت كنص غير مشفر (Plaintext).';
-    output.style.color = '#ff7ec3';
-    output.textContent = `PAYLOAD (PLAIN): ${msg}`;
-  } else {
-    box.className = 'sniffer-box sniffer-shielded';
-    badge.className = 'badge badge-safe';
-    badge.textContent = 'المحتوى محمي بـ TLS';
-    desc.textContent = 'التقط مراقب الشبكة بيانات مشفرة فقط ولا يستطيع معرفة نص الرسالة الأصلي بدون مفاتيح الجلسة.';
-    output.style.color = '#00ffa3';
-    output.textContent = `TLS_ENCRYPTED_DATA: ${cipherText}`;
+/* ---------- drawing ---------- */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function poly(c,r,n,rot){c.beginPath();for(let i=0;i<n;i++){const a=rot+i*2*Math.PI/n;const px=Math.cos(a)*r,py=Math.sin(a)*r;if(i)c.lineTo(px,py);else c.moveTo(px,py);}c.closePath();}
+function star(c,r){c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5;const rad=i%2?r*.55:r;const px=Math.cos(a)*rad,py=Math.sin(a)*rad;if(i)c.lineTo(px,py);else c.moveTo(px,py);}c.closePath();}
+function shape(c,t,r){
+  switch(t){
+    case 0:c.beginPath();c.arc(0,0,r,0,Math.PI*2);break;
+    case 1:rr(c,-r*.88,-r*.88,r*1.76,r*1.76,r*.4);break;
+    case 2:poly(c,r*1.12,3,-Math.PI/2);break;
+    case 3:poly(c,r*1.15,4,0);break;
+    case 4:poly(c,r*1.02,6,Math.PI/6);break;
+    default:star(c,r*1.15);
   }
 }
-
-function resetFlowAnimation(){
-  simTimers.forEach(t => clearTimeout(t));
-  simTimers = [];
-
-  ['node-user', 'node-network', 'node-server'].forEach(id => {
-    const el = document.getElementById(id);
-    el.classList.remove('active-http', 'active-https');
-  });
-
-  ['packet-1', 'packet-2'].forEach(id => {
-    const pkt = document.getElementById(id);
-    pkt.className = 'packet';
-    void pkt.offsetWidth;
-  });
-}
-
-function runFlowAnimation(type, msg){
-  resetFlowAnimation();
-
-  const isHttp = type === 'http';
-  const activeClass = isHttp ? 'active-http' : 'active-https';
-  const packetStyle = isHttp ? 'http-style' : 'https-style';
-  const shortText = msg.length > 12 ? msg.slice(0, 12) + '...' : msg;
-  const packetLabel = isHttp ? `🔓 ${shortText}` : `🔒 [TLS: 8F:3A..]`;
-
-  const userNode = document.getElementById('node-user');
-  const netNode = document.getElementById('node-network');
-  const serverNode = document.getElementById('node-server');
-  const pkt1 = document.getElementById('packet-1');
-  const pkt2 = document.getElementById('packet-2');
-
-  userNode.classList.add(activeClass);
-  pkt1.textContent = packetLabel;
-  pkt1.classList.add(packetStyle, 'animate-packet');
-
-  simTimers.push(setTimeout(() => {
-    netNode.classList.add(activeClass);
-    pkt2.textContent = packetLabel;
-    pkt2.classList.add(packetStyle, 'animate-packet');
-  }, 1100));
-
-  simTimers.push(setTimeout(() => {
-    serverNode.classList.add(activeClass);
-  }, 2200));
-
-  simTimers.push(setTimeout(() => {
-    [userNode, netNode, serverNode].forEach(el => {
-      el.classList.remove('active-http', 'active-https');
-    });
-  }, 3500));
-}
-
-function simulate(type){
-  lastProtocol = type;
-
-  const msg = document.getElementById('message').value.trim();
-  const result = document.getElementById('simulationResult');
-
-  if(!msg){
-    resetFlowAnimation();
-    resetSniffer();
-    result.className = "result warning";
-    result.innerHTML = "⚠️ من فضلك اكتب رسالة أولاً.";
+function drawPiece(c,t,s,size,time){
+  const r=size*.37;
+  if(s===4){
+    c.save();
+    c.beginPath();c.arc(0,0,r*1.05,0,Math.PI*2);c.clip();
+    const rot=reduce?0:(time||0)*0.0008;
+    for(let i=0;i<6;i++){
+      c.fillStyle=COLORS[i];c.beginPath();c.moveTo(0,0);
+      c.arc(0,0,r*1.3,rot+i*Math.PI/3,rot+(i+1)*Math.PI/3);c.closePath();c.fill();
+    }
+    c.restore();
+    c.lineWidth=size*.06;c.strokeStyle='#fff';c.beginPath();c.arc(0,0,r*1.05,0,Math.PI*2);c.stroke();
+    c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.ellipse(-r*.35,-r*.4,r*.3,r*.15,-.6,0,Math.PI*2);c.fill();
     return;
   }
+  shape(c,t,r);c.fillStyle=COLORS[t];c.fill();
+  c.lineJoin='round';c.lineWidth=size*.08;c.strokeStyle=DARK[t];c.stroke();
+  if(s===1||s===2){
+    c.save();shape(c,t,r);c.clip();c.fillStyle='rgba(255,255,255,.8)';
+    for(const k of [-.5,0,.5]){
+      if(s===1)c.fillRect(-r*1.3,k*r-r*.09,r*2.6,r*.18);
+      else c.fillRect(k*r-r*.09,-r*1.3,r*.18,r*2.6);
+    }
+    c.restore();
+  }
+  c.fillStyle='rgba(255,255,255,.38)';c.beginPath();c.ellipse(-r*.32,-r*.4,r*.3,r*.15,-.6,0,Math.PI*2);c.fill();
+  if(s===3){
+    const pulse=reduce?0:Math.sin((time||0)*.006)*.04;
+    c.save();shape(c,t,r*(1.22+pulse));c.lineWidth=size*.055;c.strokeStyle='#fff';c.stroke();c.restore();
+  }
+}
+function icon(cvs,t,s){const c=cvs.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cvs.width,cvs.height);c.translate(cvs.width/2,cvs.height/2);drawPiece(c,t,s,cvs.width,0);}
 
-  runFlowAnimation(type, msg);
+/* ---------- state ---------- */
+const cv=$('#cv'),g=cv.getContext('2d');
+let cell=50,W=400,dpr=1;
+let L=null,levelIdx=0,grid=null,jelly=null,need={};
+let moves=0,score=0,busy=false,ended=false,selected=null,hint=null,hintTimer=0;
+let particles=[],floaters=[],beams=[];
+let progress={};
+try{progress=JSON.parse(localStorage.getItem('halawa-v1')||'{}')||{};}catch(e){progress={};}
+function saveStars(i,s){progress[i]=Math.max(progress[i]||0,s);try{localStorage.setItem('halawa-v1',JSON.stringify(progress));}catch(e){}}
 
-  if(type === 'http'){
+function fit(){
+  const w=Math.floor(Math.min($('#boardwrap').clientWidth,480));
+  if(!w)return;
+  dpr=Math.min(window.devicePixelRatio||1,2.5);W=w;cell=w/N;
+  cv.style.width=w+'px';cv.style.height=w+'px';
+  cv.width=Math.round(w*dpr);cv.height=Math.round(w*dpr);
+}
 
-    updateSniffer('http', msg, '');
-    result.className = "result unsafe";
+function mk(t,s,r,c){return{t:t,s:s||0,x:c,y:r,sc:1,al:1,fired:false,dying:false};}
+function inB(p){return p&&p.r>=0&&p.c>=0&&p.r<N&&p.c<N;}
 
-    result.innerHTML = `
-    <h3>🔴 HTTP - اتصال غير مشفر</h3>
-    <p><b>الرسالة الظاهرة في الشبكة:</b> <span id="plainMessage"></span></p>
-    <p>حالة الاتصال: غير مشفر.</p>
-    <p>محتوى البيانات يمكن قراءته أثناء النقل.</p>
-    <p>مستوى الحماية: منخفض.</p>
-    `;
+function makeJelly(kind){
+  const j=Array.from({length:N},()=>Array(N).fill(0));
+  if(!kind)return j;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    if(kind==='band'&&(r===3||r===4))j[r][c]=1;
+    if(kind==='frame'&&(r===0||c===0||r===N-1||c===N-1))j[r][c]=1;
+    if(kind==='double'&&r>=2&&r<=5&&c>=2&&c<=5)j[r][c]=2;
+    if(kind==='cross'&&(r===3||r===4||c===3||c===4))j[r][c]=1;
+    if(kind==='checker'&&(r+c)%2===0)j[r][c]=1;
+    if(kind==='rows'&&r%2===0)j[r][c]=1;
+    if(kind==='diamond'&&Math.abs(r-3.5)+Math.abs(c-3.5)<=4)j[r][c]=1;
+    if(kind==='frame2'&&(r===0||c===0||r===N-1||c===N-1))j[r][c]=2;
+  }
+  return j;
+}
+function jellyCount(){let n=0;for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(jelly[r][c]>0)n++;return n;}
 
-    result.querySelector('#plainMessage').textContent = msg;
+function newBoard(types){
+  do{
+    const b=Array.from({length:N},()=>Array(N).fill(null));
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+      let t;
+      do{t=rnd(types);}while((c>=2&&b[r][c-1].t===t&&b[r][c-2].t===t)||(r>=2&&b[r-1][c].t===t&&b[r-2][c].t===t));
+      b[r][c]=mk(t,0,r,c);
+    }
+    grid=b;
+  }while(!validMoves().length);
+}
 
-  } else {
-
-    const cipherText = toPseudoCipher(msg);
-    updateSniffer('https', msg, cipherText);
-    result.className = "result safe";
-
-    result.innerHTML = `
-    <h3>🟢 HTTPS - اتصال مشفر</h3>
-    <p><b>الرسالة الأصلية:</b> <span id="originalMessage"></span></p>
-    <p><b>شكل البيانات المشفرة أثناء النقل (توضيحي):</b></p>
-    <div id="cipherMessage" class="cipher-box"></div>
-    <p>حالة الاتصال: مشفر باستخدام TLS.</p>
-    <p>محتوى البيانات محمي أثناء النقل.</p>
-    <p>مستوى الحماية: أعلى.</p>
-    `;
-
-    result.querySelector('#originalMessage').textContent = msg;
-    result.querySelector('#cipherMessage').textContent = cipherText;
+/* ---------- matching ---------- */
+function findRuns(){
+  const runs=[];
+  for(let r=0;r<N;r++){
+    let c=0;
+    while(c<N){
+      const p=grid[r][c];
+      if(!p||p.t<0){c++;continue;}
+      let e=c+1;
+      while(e<N&&grid[r][e]&&grid[r][e].t===p.t)e++;
+      if(e-c>=3){const cells=[];for(let k=c;k<e;k++)cells.push([r,k]);runs.push({cells:cells,h:true,t:p.t});}
+      c=e;
+    }
+  }
+  for(let c=0;c<N;c++){
+    let r=0;
+    while(r<N){
+      const p=grid[r][c];
+      if(!p||p.t<0){r++;continue;}
+      let e=r+1;
+      while(e<N&&grid[e][c]&&grid[e][c].t===p.t)e++;
+      if(e-r>=3){const cells=[];for(let k=r;k<e;k++)cells.push([k,c]);runs.push({cells:cells,h:false,t:p.t});}
+      r=e;
+    }
+  }
+  return runs;
+}
+function planMatches(runs,swapCells){
+  const key=(r,c)=>r*N+c;
+  const set=new Set(),spawnMap=new Map(),used=new Set();
+  runs.forEach(run=>run.cells.forEach(([r,c])=>set.add(key(r,c))));
+  const hmap=new Map();
+  runs.filter(x=>x.h).forEach(h=>h.cells.forEach(([r,c])=>hmap.set(key(r,c),h)));
+  runs.filter(x=>!x.h).forEach(v=>v.cells.forEach(([r,c])=>{
+    const h=hmap.get(key(r,c));
+    if(h&&h.t===v.t){
+      if(!spawnMap.has(key(r,c)))spawnMap.set(key(r,c),{r:r,c:c,t:v.t,s:3});
+      used.add(h);used.add(v);
+    }
+  }));
+  runs.forEach(run=>{
+    if(used.has(run))return;
+    const n=run.cells.length;
+    if(n<4)return;
+    let pos=run.cells[Math.floor(n/2)];
+    if(swapCells){
+      const f=run.cells.find(([r,c])=>swapCells.some(s=>s.r===r&&s.c===c));
+      if(f)pos=f;
+    }
+    const k=key(pos[0],pos[1]);
+    if(!spawnMap.has(k))spawnMap.set(k,{r:pos[0],c:pos[1],t:run.t,s:n>=5?4:(run.h?2:1)});
+  });
+  return{set:set,spawns:[...spawnMap.values()]};
+}
+function randomPresentType(){
+  const ts=[];
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const p=grid[r][c];if(p&&p.t>=0)ts.push(p.t);}
+  return ts.length?ts[rnd(ts.length)]:rnd(L.types);
+}
+function expand(set){
+  const q=[...set];
+  while(q.length){
+    const k=q.pop(),r=(k/N)|0,c=k%N,p=grid[r][c];
+    if(!p||p.fired||!p.s)continue;
+    p.fired=true;
+    const add=[];
+    if(p.s===1){for(let i=0;i<N;i++)add.push([r,i]);beams.push({s:1,r:r,c:c,life:1});}
+    else if(p.s===2){for(let i=0;i<N;i++)add.push([i,c]);beams.push({s:2,r:r,c:c,life:1});}
+    else if(p.s===3){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)add.push([r+dr,c+dc]);}
+    else if(p.s===4){
+      const t=randomPresentType();
+      for(let rr2=0;rr2<N;rr2++)for(let cc=0;cc<N;cc++){const q2=grid[rr2][cc];if(q2&&q2.t===t)add.push([rr2,cc]);}
+    }
+    for(const [ar,ac] of add){
+      if(ar<0||ac<0||ar>=N||ac>=N)continue;
+      const kk=ar*N+ac;
+      if(!set.has(kk)){set.add(kk);q.push(kk);}
+    }
   }
 }
 
-document.getElementById('message').addEventListener('keydown', function(e){
-  if(e.key === 'Enter'){
-    e.preventDefault();
-    simulate(lastProtocol);
+/* ---------- animation ---------- */
+function anim(dur,fn){
+  return new Promise(res=>{
+    const st=performance.now();
+    function step(now){
+      const el=now-st,t=dur<=0?1:Math.min(1,el/dur);
+      fn(t,el);
+      if(t<1)requestAnimationFrame(step);else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+function burst(r,c,t){
+  const x=(c+.5)*cell,y=(r+.5)*cell,col=t>=0?COLORS[t]:'#ffffff';
+  const n=reduce?3:8;
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,sp=80+Math.random()*140;
+    particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-60,life:1,col:col,s:2+Math.random()*3});
+  }
+}
+
+async function swapAnim(a,b){
+  const pa=grid[a.r][a.c],pb=grid[b.r][b.c];
+  await anim(T(150),t=>{
+    const e=ease(t);
+    pa.x=a.c+(b.c-a.c)*e;pa.y=a.r+(b.r-a.r)*e;
+    pb.x=b.c+(a.c-b.c)*e;pb.y=b.r+(a.r-b.r)*e;
+  });
+  grid[a.r][a.c]=pb;grid[b.r][b.c]=pa;
+}
+
+async function clearSet(set,spawns,chain){
+  expand(set);
+  let n=0,sx=0,sy=0;
+  const dying=[];
+  set.forEach(k=>{
+    const r=(k/N)|0,c=k%N,p=grid[r][c];
+    if(!p)return;
+    n++;sx+=c;sy+=r;
+    if(jelly[r][c]>0)jelly[r][c]--;
+    if(p.t>=0&&need[p.t]>0)need[p.t]--;
+    p.dying=true;dying.push([r,c,p]);burst(r,c,p.t);
+  });
+  const gain=Math.round(n*50*(1+.5*(chain-1)));
+  score+=gain;
+  if(n)floaters.push({x:(sx/n+.5)*cell,y:(sy/n+.5)*cell,txt:'+'+gain+(chain>1?'  ×'+chain:''),life:1});
+  hud();
+  await anim(T(230),t=>{
+    dying.forEach(d=>{const p=d[2];p.sc=t<.25?1+.3*(t/.25):1.3*(1-(t-.25)/.75);p.al=1-t*.9;});
+  });
+  dying.forEach(d=>{grid[d[0]][d[1]]=null;});
+  spawns.forEach(s=>{const p=mk(s.s===4?-1:s.t,s.s,s.r,s.c);p.sc=0;grid[s.r][s.c]=p;});
+  if(spawns.length){
+    await anim(T(180),t=>{spawns.forEach(s=>{grid[s.r][s.c].sc=back(t);});});
+    spawns.forEach(s=>{grid[s.r][s.c].sc=1;});
+  }
+}
+
+async function gravity(){
+  const mv=[];
+  for(let c=0;c<N;c++){
+    let w=N-1;
+    for(let r=N-1;r>=0;r--){
+      const p=grid[r][c];
+      if(p){
+        if(r!==w){grid[w][c]=p;grid[r][c]=null;}
+        p.x=c;p.ty=w;p.y0=p.y;p.d=T(110+Math.abs(w-p.y)*60);
+        if(p.y!==w)mv.push(p);
+        w--;
+      }
+    }
+    for(let r=w;r>=0;r--){
+      const p=mk(rnd(L.types),0,r,c);
+      p.y=-1-(w-r);p.ty=r;p.y0=p.y;p.d=T(110+(r-p.y)*60);
+      grid[r][c]=p;mv.push(p);
+    }
+  }
+  if(!mv.length)return;
+  const tot=Math.max(...mv.map(p=>p.d));
+  await anim(tot,(t,el)=>{mv.forEach(p=>{const u=Math.min(1,el/p.d);p.y=p.y0+(p.ty-p.y0)*ease(u);});});
+  mv.forEach(p=>{p.y=p.ty;});
+}
+
+async function cascade(swapCells){
+  let chain=1,runs=findRuns();
+  while(runs.length){
+    const plan=planMatches(runs,swapCells);
+    swapCells=null;
+    await clearSet(plan.set,plan.spawns,chain);
+    await gravity();
+    chain++;
+    runs=findRuns();
+  }
+}
+
+/* ---------- special swaps ---------- */
+function bombCombo(pa,pb,a,b){
+  pa.fired=true;pb.fired=true;
+  const set=new Set([a.r*N+a.c,b.r*N+b.c]);
+  const A=pa.s===4,B=pb.s===4;
+  if(A&&B){for(let k=0;k<N*N;k++)set.add(k);return set;}
+  const other=A?pb:pa;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const q=grid[r][c];
+    if(q&&q.t===other.t){
+      if(other.s===3)q.s=3;else if(other.s)q.s=1+rnd(2);
+      set.add(r*N+c);
+    }
+  }
+  return set;
+}
+function specialCombo(pa,pb,a,b){
+  pa.fired=true;pb.fired=true;
+  const set=new Set([a.r*N+a.c,b.r*N+b.c]);
+  const add=(r,c)=>{if(r>=0&&c>=0&&r<N&&c<N)set.add(r*N+c);};
+  const w=pa.s===3&&pb.s===3,mixed=(pa.s===3)!==(pb.s===3);
+  if(w){
+    for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++)add(b.r+dr,b.c+dc);
+  }else if(mixed){
+    for(let d=-1;d<=1;d++)for(let i=0;i<N;i++){add(b.r+d,i);add(i,b.c+d);}
+    beams.push({s:1,r:b.r,c:b.c,life:1},{s:2,r:b.r,c:b.c,life:1});
+  }else{
+    for(let i=0;i<N;i++){add(b.r,i);add(i,b.c);}
+    beams.push({s:1,r:b.r,c:b.c,life:1},{s:2,r:b.r,c:b.c,life:1});
+  }
+  return set;
+}
+
+/* ---------- moves ---------- */
+function validMoves(){
+  const out=[];
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    for(const d of [[0,1],[1,0]]){
+      const r2=r+d[0],c2=c+d[1];
+      if(r2>=N||c2>=N)continue;
+      const a=grid[r][c],b=grid[r2][c2];
+      if(!a||!b)continue;
+      if(a.s===4||b.s===4||(a.s&&b.s)){out.push([{r:r,c:c},{r:r2,c:c2}]);continue;}
+      grid[r][c]=b;grid[r2][c2]=a;
+      const ok=findRuns().length>0;
+      grid[r][c]=a;grid[r2][c2]=b;
+      if(ok)out.push([{r:r,c:c},{r:r2,c:c2}]);
+    }
+  }
+  return out;
+}
+function locked(){return busy||ended||!$('#modal').hidden;}
+
+async function trySwap(a,b){
+  if(locked())return;
+  busy=true;selected=null;stopHint();
+  await swapAnim(a,b);
+  const pa=grid[b.r][b.c],pb=grid[a.r][a.c];
+  let set=null;
+  if(pa.s===4||pb.s===4)set=bombCombo(pa,pb,a,b);
+  else if(pa.s&&pb.s)set=specialCombo(pa,pb,a,b);
+  if(set){
+    moves--;hud();
+    await clearSet(set,[],1);
+    await gravity();
+    await cascade(null);
+  }else{
+    if(!findRuns().length){
+      await swapAnim(a,b);
+      busy=false;scheduleHint();
+      return;
+    }
+    moves--;hud();
+    await cascade([a,b]);
+  }
+  await afterMove();
+}
+function goalMet(){
+  const gl=L.goal;
+  if(gl.score)return score>=gl.score;
+  if(gl.collect)return gl.collect.every(([t])=>need[t]<=0);
+  if(gl.jelly)return jellyCount()===0;
+  return false;
+}
+async function afterMove(){
+  if(goalMet()){await win();return;}
+  if(moves<=0){lose();return;}
+  if(!validMoves().length){
+    await shuffle();
+  }
+  busy=false;scheduleHint();
+}
+async function shuffle(){
+  const cells=[];
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const p=grid[r][c];if(p&&p.t>=0)cells.push(p);}
+  floaters.push({x:W/2,y:W/2,txt:'خلط الحلويات',life:1.4});
+  await anim(T(180),t=>{cells.forEach(p=>{p.sc=1-t;});});
+  let tries=0;
+  do{
+    const ts=cells.map(p=>p.t);
+    for(let i=ts.length-1;i>0;i--){const j=rnd(i+1);const x=ts[i];ts[i]=ts[j];ts[j]=x;}
+    cells.forEach((p,i)=>{p.t=ts[i];});
+    tries++;
+    if(tries>60)cells.forEach(p=>{p.t=rnd(L.types);});
+  }while((findRuns().length||!validMoves().length)&&tries<200);
+  await anim(T(220),t=>{cells.forEach(p=>{p.sc=back(t);});});
+  cells.forEach(p=>{p.sc=1;});
+  if(findRuns().length)await cascade(null);
+}
+
+/* ---------- hint ---------- */
+function scheduleHint(){
+  stopHint();
+  hintTimer=setTimeout(()=>{
+    if(locked())return;
+    const m=validMoves();
+    if(m.length)hint=m[rnd(m.length)];
+  },5000);
+}
+function stopHint(){clearTimeout(hintTimer);hint=null;}
+
+/* ---------- hud & screens ---------- */
+function hud(){
+  $('#moves').textContent=Math.max(0,moves);
+  $('#score').textContent=score;
+  updateGoals();
+}
+function buildGoals(){
+  const box=$('#goals');box.innerHTML='';
+  const gl=L.goal;
+  if(gl.score)box.insertAdjacentHTML('beforeend','<div class="chip wide"><span class="lbl">الهدف</span><div class="bar"><i id="bar"></i></div><b id="gscore"></b></div>');
+  if(gl.collect)gl.collect.forEach(([t])=>{
+    const d=document.createElement('div');d.className='chip';
+    const cs=document.createElement('canvas');cs.width=cs.height=64;cs.className='ico';icon(cs,t,0);
+    const b=document.createElement('b');b.id='need'+t;
+    d.append(cs,b);box.append(d);
+  });
+  if(gl.jelly)box.insertAdjacentHTML('beforeend','<div class="chip"><span class="jelly-dot"></span><span class="lbl">جيلي متبقي</span><b id="gjelly"></b></div>');
+}
+function updateGoals(){
+  const gl=L.goal;
+  if(gl.score){$('#gscore').textContent=Math.min(score,gl.score)+' / '+gl.score;$('#bar').style.width=Math.min(100,score/gl.score*100)+'%';}
+  if(gl.collect)gl.collect.forEach(([t])=>{$('#need'+t).textContent=Math.max(0,need[t]);});
+  if(gl.jelly)$('#gjelly').textContent=jellyCount();
+}
+function goalText(){
+  const gl=L.goal;
+  if(gl.score)return 'اجمع '+gl.score+' نقطة في '+L.moves+' حركة.';
+  if(gl.collect)return 'اجمع الحلويات المطلوبة في '+L.moves+' حركة.';
+  return 'اكسر الجيلي كله في '+L.moves+' حركة.';
+}
+function showModal(o){
+  const m=$('#modal');m.innerHTML='';
+  const h=document.createElement('h2');h.textContent=o.title;m.append(h);
+  if(o.stars!=null){
+    const s=document.createElement('div');s.className='stars';
+    s.textContent='★'.repeat(o.stars)+'☆'.repeat(3-o.stars);
+    s.setAttribute('aria-label',o.stars+' من ٣ نجوم');
+    m.append(s);
+  }
+  const p=document.createElement('p');p.textContent=o.text;m.append(p);
+  const row=document.createElement('div');row.className='btns';
+  o.buttons.forEach(b=>{
+    const e=document.createElement('button');e.type='button';
+    e.className=b.primary?'btn primary':'btn';e.textContent=b.label;e.onclick=b.fn;row.append(e);
+  });
+  m.append(row);m.hidden=false;
+}
+function hideModal(){$('#modal').hidden=true;}
+
+async function win(){
+  ended=true;
+  const left=Math.max(0,moves),bonus=left*100;
+  score+=bonus;hud();
+  const pct=left/L.moves,stars=pct>=.4?3:pct>=.2?2:1;
+  saveStars(levelIdx,stars);
+  const btns=[];
+  if(levelIdx+1<LEVELS.length)btns.push({label:'المستوى التالي',primary:true,fn:()=>startLevel(levelIdx+1)});
+  btns.push({label:'العب تاني',primary:btns.length===0,fn:()=>startLevel(levelIdx)});
+  btns.push({label:'القائمة',fn:showMenu});
+  await anim(T(300),()=>{});
+  showModal({title:'برافو!',stars:stars,text:'خلّصت المستوى بـ '+score+' نقطة'+(left?' (منها '+bonus+' مكافأة على '+left+' حركة فاضلة).':'.'),buttons:btns});
+  busy=false;
+}
+function lose(){
+  ended=true;
+  showModal({title:'الحركات خلصت',text:'قريب جدًا. جرّب تاني.',buttons:[
+    {label:'جرّب تاني',primary:true,fn:()=>startLevel(levelIdx)},
+    {label:'القائمة',fn:showMenu}
+  ]});
+  busy=false;
+}
+
+function startLevel(i){
+  levelIdx=i;L=LEVELS[i];
+  ended=false;busy=false;score=0;moves=L.moves;selected=null;stopHint();
+  particles=[];floaters=[];beams=[];
+  jelly=makeJelly(L.jelly);
+  need={};(L.goal.collect||[]).forEach(([t,n])=>{need[t]=n;});
+  newBoard(L.types);
+  $('#menu').hidden=true;$('#game').hidden=false;
+  $('#lvlname').textContent='المستوى '+(i+1);
+  fit();buildGoals();hud();
+  showModal({title:'المستوى '+(i+1),text:goalText(),buttons:[{label:'يلا نلعب',primary:true,fn:()=>{hideModal();scheduleHint();}}]});
+  window.scrollTo(0,0);
+}
+function showMenu(){
+  if(busy)return;
+  stopHint();hideModal();
+  $('#game').hidden=true;$('#menu').hidden=false;
+  buildMenu();window.scrollTo(0,0);
+}
+function buildMenu(){
+  const box=$('#levels');box.innerHTML='';
+  LEVELS.forEach((lv,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='lv';
+    const open=i===0||!!progress[i-1];
+    b.disabled=!open;
+    const s=progress[i]||0;
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span class="st">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</span>';
+    b.setAttribute('aria-label','المستوى '+(i+1)+(open?'':' مقفول'));
+    b.onclick=()=>startLevel(i);
+    box.append(b);
+  });
+}
+
+/* ---------- input ---------- */
+let down=null;
+function cellAt(e){
+  const rc=cv.getBoundingClientRect();
+  return{r:Math.floor((e.clientY-rc.top)/cell),c:Math.floor((e.clientX-rc.left)/cell)};
+}
+function tap(pos){
+  if(!inB(pos))return;
+  if(!selected){selected=pos;scheduleHint();return;}
+  if(selected.r===pos.r&&selected.c===pos.c){selected=null;scheduleHint();return;}
+  if(Math.abs(selected.r-pos.r)+Math.abs(selected.c-pos.c)===1){const a=selected;selected=null;trySwap(a,pos);}
+  else{selected=pos;scheduleHint();}
+}
+cv.addEventListener('pointerdown',e=>{
+  if(locked())return;
+  const pos=cellAt(e);
+  if(!inB(pos))return;
+  stopHint();
+  down={r:pos.r,c:pos.c,x:e.clientX,y:e.clientY,done:false};
+  try{cv.setPointerCapture(e.pointerId);}catch(err){}
+});
+cv.addEventListener('pointermove',e=>{
+  if(!down||down.done||locked())return;
+  const dx=e.clientX-down.x,dy=e.clientY-down.y;
+  if(Math.hypot(dx,dy)>cell*.35){
+    down.done=true;
+    const to=Math.abs(dx)>Math.abs(dy)?{r:down.r,c:down.c+Math.sign(dx)}:{r:down.r+Math.sign(dy),c:down.c};
+    if(inB(to)){selected=null;trySwap({r:down.r,c:down.c},to);}
   }
 });
+cv.addEventListener('pointerup',()=>{
+  if(!down)return;
+  const d=down;down=null;
+  if(!d.done&&!locked())tap({r:d.r,c:d.c});
+});
+cv.addEventListener('pointercancel',()=>{down=null;});
+$('#back').addEventListener('click',showMenu);
 
-function checkUrl(){
-  const raw = document.getElementById('urlInput').value.trim();
-  const box = document.getElementById('urlResult');
-
-  if(!raw){
-    box.className = 'result warning';
-    box.innerHTML = '⚠️ من فضلك أدخل رابطاً أولاً.';
-    return;
+/* ---------- render ---------- */
+function draw(now,dt){
+  if(!grid||$('#game').hidden)return;
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,W);
+  g.save();
+  rr(g,0,0,W,W,16);g.fillStyle=PANEL;g.fill();g.clip();
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    if((r+c)%2===0){g.fillStyle='rgba(255,255,255,.04)';g.fillRect(c*cell,r*cell,cell,cell);}
+    const j=jelly[r][c];
+    if(j>0){
+      g.fillStyle=j>1?'rgba(255,140,190,.55)':'rgba(255,140,190,.3)';
+      rr(g,c*cell+2,r*cell+2,cell-4,cell-4,8);g.fill();
+      if(j>1){g.strokeStyle='rgba(255,200,225,.85)';g.lineWidth=2;g.stroke();}
+    }
   }
-
-  const lower = raw.toLowerCase();
-
-  if(lower.startsWith('https://')){
-    box.className = 'result safe';
-    box.innerHTML = `
-      <h3>🟢 يستخدم HTTPS</h3>
-      <p>الاتصال مشفر أثناء النقل عبر TLS (المنفذ 443 غالباً).</p>
-      <p class="muted" style="font-size:12.5px;margin:0;">ملاحظة: تشفير الرابط لا يغني عن التحقق من موثوقية اسم النطاق وتجنب الروابط المشبوهة.</p>
-    `;
-  } else if(lower.startsWith('http://')){
-    box.className = 'result unsafe';
-    box.innerHTML = `
-      <h3>🔴 يستخدم HTTP (غير مشفر)</h3>
-      <p>البيانات تنتقل بدون تشفير وقد يسهل اعتراضها أو قراءتها على الشبكات العامة.</p>
-      <p class="muted" style="font-size:12.5px;margin:0;">تجنب إدخال كلمات المرور أو البيانات الحساسة في روابط HTTP.</p>
-    `;
-  } else {
-    box.className = 'result warning';
-    box.innerHTML = `
-      <h3>⚠️ بروتوكول غير محدد بوضوح</h3>
-      <p>يُفضّل أن يبدأ الرابط بـ <b>https://</b> أو <b>http://</b> لتحديد نوع الاتصال.</p>
-    `;
+  if(selected){
+    g.strokeStyle='#f6efe2';g.lineWidth=3;
+    rr(g,selected.c*cell+3,selected.r*cell+3,cell-6,cell-6,10);g.stroke();
   }
-}
-
-function togglePasswordVisibility(){
-  const inp = document.getElementById('passwordInput');
-  inp.type = inp.type === 'password' ? 'text' : 'password';
-}
-
-function evaluatePassword(){
-  const val = document.getElementById('passwordInput').value;
-  const meter = document.getElementById('passwordMeter');
-  const label = document.getElementById('passwordLabel');
-
-  const hasLen = val.length >= 8;
-  const hasCase = /[a-z]/.test(val) && /[A-Z]/.test(val);
-  const hasNum = /\d/.test(val);
-  const hasSym = /[^A-Za-z0-9]/.test(val);
-
-  document.getElementById('chk-len').style.color = hasLen ? 'var(--green)' : 'var(--muted)';
-  document.getElementById('chk-case').style.color = hasCase ? 'var(--green)' : 'var(--muted)';
-  document.getElementById('chk-num').style.color = hasNum ? 'var(--green)' : 'var(--muted)';
-  document.getElementById('chk-sym').style.color = hasSym ? 'var(--green)' : 'var(--muted)';
-
-  if(!val){
-    meter.style.width = '0%';
-    meter.style.backgroundColor = 'transparent';
-    label.style.color = 'var(--muted)';
-    label.textContent = 'القوة: لم يتم الإدخال';
-    return;
+  for(let i=beams.length-1;i>=0;i--){
+    const b=beams[i];b.life-=dt*3.5;
+    if(b.life<=0){beams.splice(i,1);continue;}
+    g.fillStyle='rgba(255,255,255,'+(b.life*.55)+')';
+    if(b.s===1)g.fillRect(0,b.r*cell+cell*.2,W,cell*.6);else g.fillRect(b.c*cell+cell*.2,0,cell*.6,W);
   }
-
-  let score = [hasLen, hasCase, hasNum, hasSym].filter(Boolean).length;
-  if(val.length >= 12) score = Math.min(4, score + (score < 4 ? 1 : 0));
-
-  const levels = [
-    { width: '25%', color: '#ff3cac', text: 'ضعيفة جداً' },
-    { width: '50%', color: '#fb923c', text: 'ضعيفة' },
-    { width: '75%', color: '#facc15', text: 'متوسطة' },
-    { width: '100%', color: '#00ffa3', text: 'قوية' }
-  ];
-
-  const lvl = levels[Math.max(0, score - 1)];
-  meter.style.width = lvl.width;
-  meter.style.backgroundColor = lvl.color;
-  label.style.color = lvl.color;
-  label.textContent = `القوة: ${lvl.text}`;
-}
-
-function copyTable(){
-
-  const rows = document.querySelectorAll('#comparisonTable tr');
-
-  const text = Array.from(rows).map(row=>
-    Array.from(row.children)
-      .map(cell=>cell.innerText)
-      .join('\t')
-  ).join('\n');
-
-  navigator.clipboard.writeText(text).then(()=>{
-    document.getElementById('copyStatus').innerText =
-    '✓ تم نسخ الجدول بنجاح. يمكنك لصقه في Google Sheets.';
-  }).catch(()=>{
-    document.getElementById('copyStatus').innerText =
-    'تعذر النسخ التلقائي. افتح الصفحة من اتصال آمن وحاول مرة أخرى.';
-  });
-}
-
-function checkQuiz(){
-  let score = 0;
-  let answered = 0;
-  const reviewItems = [];
-
-  for(const item of questionsData){
-    const selected = document.querySelector(`input[name="${item.name}"]:checked`);
-    const isCorrect = selected && selected.value === item.correct;
-
-    if(selected) answered++;
-    if(isCorrect) score++;
-
-    reviewItems.push({
-      title: item.title,
-      isCorrect,
-      correctLabel: item.correctLabel
-    });
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const p=grid[r][c];
+    if(!p)continue;
+    let sc=p.sc;
+    if(selected&&selected.r===r&&selected.c===c&&!reduce)sc*=1+.08*Math.sin(now*.012);
+    if(hint&&!reduce&&hint.some(h=>h.r===r&&h.c===c))sc*=1+.12*Math.abs(Math.sin(now*.006));
+    if(sc<=0)continue;
+    g.save();
+    g.translate((p.x+.5)*cell,(p.y+.5)*cell);g.scale(sc,sc);g.globalAlpha=Math.max(0,p.al);
+    drawPiece(g,p.t,p.s,cell,now);
+    g.restore();
   }
-
-  const result = document.getElementById('quizResult');
-  result.classList.remove('hidden');
-
-  if(score >= 22){
-    result.className = 'result safe';
-  } else if(score >= 15){
-    result.className = 'result warning';
-  } else {
-    result.className = 'result unsafe';
+  for(let i=particles.length-1;i>=0;i--){
+    const q=particles[i];
+    q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=600*dt;q.life-=dt*2.2;
+    if(q.life<=0){particles.splice(i,1);continue;}
+    g.globalAlpha=q.life;g.fillStyle=q.col;g.beginPath();g.arc(q.x,q.y,q.s,0,Math.PI*2);g.fill();
   }
-
-  const unansweredWarning = answered < questionsData.length
-    ? `<p style="color:#facc15">⚠️ تنبيه: أجبت على ${answered} من أصل ${questionsData.length} سؤالاً.</p>`
-    : '';
-
-  const feedbackText = score === questionsData.length
-    ? 'أسطوري! 30 من 30 في اختبار مستوى صعب 🏆'
-    : score >= 22
-      ? 'ممتاز جداً! مستوى متقدم في مفاهيم أمن الشبكات وTLS.'
-      : score >= 15
-        ? 'جيد جداً! راجع الأسئلة التي أخطأت فيها لرفع نتيجتك.'
-        : 'الاختبار صعب، راجع مفاهيم TLS والشهادات والهجمات ثم أعد المحاولة.';
-
-  const reviewHtml = reviewItems.map(r => `
-    <div class="review-item ${r.isCorrect ? 'review-correct' : 'review-wrong'}">
-      <div><b>${r.title}</b></div>
-      <div>${r.isCorrect ? '✓ إجابة صحيحة' : `✗ إجابة غير صحيحة — الإجابة الصحيحة: <b>${r.correctLabel}</b>`}</div>
-    </div>
-  `).join('');
-
-  result.innerHTML = `
-  <h3>نتيجة الاختبار</h3>
-  <h2 style="font-size:35px">${score} / ${questionsData.length}</h2>
-  <p>الأسئلة التي أجبت عنها: ${answered} / ${questionsData.length}</p>
-  ${unansweredWarning}
-  <p>${feedbackText}</p>
-  <div class="review-list">
-    <b>مراجعة الإجابات (30 سؤالاً):</b>
-    ${reviewHtml}
-  </div>
-  `;
+  g.globalAlpha=1;
+  g.textAlign='center';g.textBaseline='middle';g.font='700 '+Math.round(cell*.38)+'px Cairo, sans-serif';g.lineJoin='round';
+  for(let i=floaters.length-1;i>=0;i--){
+    const f=floaters[i];
+    f.y-=30*dt;f.life-=dt*1.1;
+    if(f.life<=0){floaters.splice(i,1);continue;}
+    g.globalAlpha=Math.min(1,f.life*1.6);
+    g.lineWidth=5;g.strokeStyle='#080c1c';g.strokeText(f.txt,f.x,f.y);
+    g.fillStyle='#f6efe2';g.fillText(f.txt,f.x,f.y);
+  }
+  g.globalAlpha=1;
+  g.restore();
+}
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(50,now-last)/1000;last=now;
+  draw(now,dt);
+  requestAnimationFrame(frame);
 }
 
-function resetQuiz(){
-  const res = document.getElementById('quizResult');
-  res.classList.add('hidden');
-  res.innerHTML = '';
-}
-
+/* ---------- boot ---------- */
+(function init(){
+  const logo=$('#logo');
+  for(let t=0;t<6;t++){
+    const cs=document.createElement('canvas');cs.width=cs.height=76;icon(cs,t,0);logo.append(cs);
+  }
+  document.querySelectorAll('canvas[data-s]').forEach(cs=>icon(cs,+cs.dataset.t,+cs.dataset.s));
+  buildMenu();
+  if(window.ResizeObserver)new ResizeObserver(fit).observe($('#boardwrap'));
+  window.addEventListener('resize',fit);
+  requestAnimationFrame(frame);
+})();
+})();
 </script>
-
 </body>
 </html>
